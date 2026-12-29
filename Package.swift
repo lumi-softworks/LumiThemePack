@@ -9,8 +9,8 @@ let package = Package(
         .library(name: "LumiThemePack", targets: ["LumiThemePack"])
     ],
     dependencies: [
-        // iOS 外观页使用 LumiUI 的主题环境与语义色，低于该版本无法编译。
-        .package(url: "https://github.com/lumi-softworks/LumiUI.git", from: "1.11.1"),
+        // iOS 外观页使用 LumiUI 的主题环境与语义色；文件图标主题注册表自 1.24.0 起提供。
+        .package(url: "https://github.com/lumi-softworks/LumiUI.git", from: "1.24.0"),
         .package(url: "https://github.com/lumi-softworks/LumiProviders.git", from: "1.18.0")
     ],
     targets: [

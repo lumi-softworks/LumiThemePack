@@ -16,14 +16,19 @@ public struct ThemeSettingsDetailView: View {
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @StateObject private var themeObservation: ThemeSettingsObservationModel
+    @ObservedObject private var fileIconRegistry: LumiFileIconThemeRegistry
     @LumiUI.LumiTheme private var uiTheme: any LumiUI.LumiUITheme
     @State private var selectedID: String?
     @State private var appearanceFilter: ThemeAppearanceFilter = .all
     @State private var isPreviewPresented = false
 
-    public init(theme: any ThemeProviding) {
+    public init(
+        theme: any ThemeProviding,
+        fileIconRegistry: LumiFileIconThemeRegistry = LumiFileIconThemeRegistry.shared
+    ) {
         self.theme = theme
         _themeObservation = StateObject(wrappedValue: ThemeSettingsObservationModel(theme: theme))
+        _fileIconRegistry = ObservedObject(wrappedValue: fileIconRegistry)
     }
 
     private var filteredThemes: [AppThemeValue] {
@@ -97,6 +102,16 @@ public struct ThemeSettingsDetailView: View {
             } footer: {
                 Text(LumiThemePackLocalization.string(
                     "Tap a theme to apply it immediately. Your choice is saved on this device."
+                ))
+            }
+
+            Section {
+                FileIconThemeSection(registry: fileIconRegistry, style: .formRows)
+            } header: {
+                Text(LumiThemePackLocalization.string("File Icon Theme"))
+            } footer: {
+                Text(LumiThemePackLocalization.string(
+                    "Choose which icon theme the file tree uses. Choices are saved on this device."
                 ))
             }
         }
@@ -244,6 +259,9 @@ public struct ThemeSettingsDetailView: View {
                             .padding(.vertical, 32)
                     }
                 }
+
+                AppDivider()
+                FileIconThemeSection(registry: fileIconRegistry, style: .horizontal)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -264,6 +282,10 @@ public struct ThemeSettingsDetailView: View {
                     headerStats
                         .padding(.horizontal, 24)
                         .padding(.bottom, 12)
+                    AppDivider()
+                    FileIconThemeSection(registry: fileIconRegistry, style: .horizontal)
+                        .padding(.horizontal, 24)
+                        .padding(.vertical, 10)
                     AppDivider()
                     HStack(spacing: 0) {
                         themeListPane.frame(width: 300)
