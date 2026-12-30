@@ -575,15 +575,12 @@ private struct ThemePreviewPane: View {
                 colorSwatch(LumiThemePackLocalization.string("Background"), background)
                 colorSwatch(LumiThemePackLocalization.string("Elevated"), elevated)
             }
-            HStack(spacing: 8) {
+            HStack(spacing: 10) {
                 Text(LumiThemePackLocalization.string("Surface Depth"))
                     .font(.appMicro)
                     .foregroundStyle(textSecondary)
-                ProgressView(value: 0.68)
-                    .tint(primary)
-                Text(verbatim: "68%")
-                    .font(.appMicroEmphasized)
-                    .foregroundStyle(textPrimary)
+                    .frame(width: 64, alignment: .leading)
+                chromeVsEditorDiagram
             }
         }
     }
@@ -642,6 +639,50 @@ private struct ThemePreviewPane: View {
                 }
             }
         }
+    }
+
+    private var chromeVsEditorDiagram: some View {
+        HStack(spacing: 0) {
+            RoundedRectangle(cornerRadius: 2, style: .continuous)
+                .fill(palette.backgroundDeep.color())
+                .frame(width: 34)
+
+            VStack(spacing: 0) {
+                HStack(spacing: 4) {
+                    RoundedRectangle(cornerRadius: 3, style: .continuous)
+                        .fill(palette.backgroundMedium.color())
+                        .frame(width: 34, height: 10)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 3, style: .continuous)
+                                .stroke(primary.opacity(0.5), lineWidth: 1)
+                        }
+                    RoundedRectangle(cornerRadius: 3, style: .continuous)
+                        .fill(elevated)
+                        .frame(width: 24, height: 10)
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 6)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(height: 16)
+                .background(palette.backgroundDeep.color())
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Capsule().fill(textSecondary.opacity(0.35)).frame(width: 52, height: 3)
+                    Capsule().fill(primary.opacity(0.65)).frame(width: 34, height: 3)
+                }
+                .padding(.leading, 8)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .background(background)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 44)
+        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                .stroke(textSecondary.opacity(0.22), lineWidth: 1)
+        }
+        .accessibilityLabel(LumiThemePackLocalization.string("Surface Depth"))
     }
 
     private func previewCard<Content: View>(
